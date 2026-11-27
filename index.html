@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabinet d'Engineering & Consulting Salim Betchine — Génie Civil (Kouba, Alger)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --gold: #c28e46;
+            --gold-hover: #a87632;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-600: #475569;
+            --slate-800: #1e293b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--slate-800);
+            line-height: 1.7;
+            background-color: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, .brand-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--slate-200);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 1.1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: 0.5px;
+        }
+
+        .brand-sub {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--slate-600);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--navy);
+        }
+
+        .nav-cta {
+            background: var(--navy);
+            color: var(--white) !important;
+            padding: 0.65rem 1.3rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.85) 100%),
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+            color: var(--white);
+            padding: 7.5rem 2rem 6.5rem;
+        }
+
+        .hero-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(194, 142, 70, 0.18);
+            border: 1px solid rgba(194, 142, 70, 0.4);
+            color: #f3d5a5;
+            padding: 0.45rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            max-width: 820px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            max-width: 680px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.95rem 2rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.98rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--white);
+            box-shadow: 0 10px 20px -5px rgba(194, 142, 70, 0.4);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: var(--white);
+            backdrop-filter: blur(6px);
+        }
+
+        .btn-glass:hover {
+            background: var(--white);
+            color: var(--navy);
+        }
+
+        /* Section Générale */
+        .section-wrapper {
+            padding: 6rem 2rem;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 3.5rem;
+            max-width: 720px;
+        }
+
+        .section-header.centered {
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .section-tag {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.4rem;
+            color: var(--navy);
+            line-height: 1.25;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--slate-600);
+            font-size: 1.05rem;
+        }
+
+        /* À propos */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content p {
+            color: var(--slate-600);
+            margin-bottom: 1.25rem;
+            font-size: 1.05rem;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .pillar-box {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            padding: 1.6rem;
+            border-radius: 10px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .pillar-box:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .pillar-box h4 {
+            color: var(--navy);
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .pillar-box p {
+            font-size: 0.9rem;
+            color: var(--slate-600);
+            margin: 0;
+        }
+
+        /* Expertises */
+        .services-bg {
+            background: var(--slate-50);
+            border-top: 1px solid var(--slate-200);
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2.4rem;
+            border-radius: 12px;
+            border: 1px solid var(--slate-200);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--gold);
+            transition: height 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .service-card:hover::before {
+            height: 100%;
+        }
+
+        .service-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            color: var(--navy);
+            margin-bottom: 0.8rem;
+        }
+
+        .service-card p {
+            color: var(--slate-600);
+            font-size: 0.95rem;
+        }
+
+        /* Contact */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 4rem;
+            background: var(--white);
+            border-radius: 16px;
+        }
+
+        .info-card {
+            background: var(--navy);
+            color: var(--white);
+            padding: 3rem;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .info-card > p {
+            color: #94a3b8;
+            margin-bottom: 2.2rem;
+            font-size: 0.95rem;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .info-item span {
+            display: block;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .info-item p {
+            font-size: 1rem;
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .quick-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-wa {
+            background: #16a34a;
+            color: var(--white);
+            padding: 0.75rem 1.3rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-wa:hover {
+            background: #15803d;
+        }
+
+        .btn-map {
+            background: rgba(255,255,255,0.12);
+            color: var(--white);
+            padding: 0.75rem 1.3rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-map:hover {
+            background: rgba(255,255,255,0.22);
+        }
+
+        .form-box {
+            background: var(--slate-50);
+            padding: 3rem;
+            border-radius: 14px;
+            border: 1px solid var(--slate-200);
+        }
+
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--slate-200);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--white);
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: #94a3b8;
+            padding: 3.5rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            font-size: 1.3rem;
+            margin-bottom: 0.6rem;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+        }
+
+        @media (max-width: 960px) {
+            .about-grid, .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .hero h1 { font-size: 2.4rem; }
+        }
+
+        @media (max-width: 640px) {
+            nav ul { display: none; }
+            .pillars-grid { grid-template-columns: 1fr; }
+            .info-card, .form-box { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo-group">
+                <span class="brand-title">SALIM BETCHINE</span>
+                <span class="brand-sub">Engineering & Consulting • Génie Civil</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#cabinet">Le Cabinet</a></li>
+                    <li><a href="#expertises">Expertises</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="tel:0560447010" class="nav-cta">0560 44 70 10</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="accueil" class="hero">
+        <div class="hero-inner">
+            <div class="hero-badge">Bureau d'Études & Conseil en Génie Civil • Kouba, Alger</div>
+            <h1>Cabinet d'Engineering et Consulting Salim Betchine</h1>
+            <p>Études de structures, calculs béton armé et charpente métallique, expertise technique et suivi de réalisation pour vos projets de bâtiment.</p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn btn-gold">Demander une étude ou un devis</a>
+                <a href="tel:0560447010" class="btn btn-glass">Appeler le 0560 44 70 10</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="cabinet" class="section-wrapper">
+        <div class="about-grid">
+            <div class="about-content">
+                <div class="section-header">
+                    <span class="section-tag">Présentation du Cabinet</span>
+                    <h2>La maîtrise structurelle et la sécurité au cœur de vos ouvrages</h2>
+                </div>
+                <p>Implanté à <strong>Kouba (Alger)</strong>, le <strong>Cabinet d'Engineering et Consulting Salim Betchine</strong> met son savoir-faire en génie civil au service des maîtres d'ouvrage publics, promoteurs immobiliers, industriels et entreprises de réalisation à travers tout le territoire national.</p>
+                <p>De l'esquisse technique aux plans d'exécution, nous veillons à l'optimisation des coûts de construction et au strict respect des règlements techniques et normes parasismiques en vigueur (RPA, DTR, Eurocodes).</p>
+            </div>
+            <div class="pillars-grid">
+                <div class="pillar-box">
+                    <h4>Structures</h4>
+                    <p>Calculs Béton Armé, Charpente Métallique & Fondations</p>
+                </div>
+                <div class="pillar-box">
+                    <h4>Conformité</h4>
+                    <p>Respect strict des normes parasismiques (RPA) et DTR</p>
+                </div>
+                <div class="pillar-box">
+                    <h4>Suivi & OPC</h4>
+                    <p>Contrôle d'exécution et pilotage sur chantier</p>
+                </div>
+                <div class="pillar-box">
+                    <h4>Expertise</h4>
+                    <p>Diagnostic, pathologie du bâtiment et renforcement</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="expertises" class="services-bg">
+        <section class="section-wrapper">
+            <div class="section-header centered">
+                <span class="section-tag">Savoir-Faire</span>
+                <h2>Nos Domaines d'Intervention en Génie Civil</h2>
+                <p>Un accompagnement complet, de la conception initiale jusqu'à la réception de vos ouvrages.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="service-num">01</span>
+                    <h3>Études de Structures & Calculs</h3>
+                    <p>Conception et dimensionnement de bâtiments (habitation, tertiaire, industriel), fondations spéciales, béton armé et charpente métallique (plans APS, APD, EXE).</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-num">02</span>
+                    <h3>Suivi & Contrôle de Chantier</h3>
+                    <p>Assistance à maîtrise d'ouvrage (AMO), direction et contrôle de l'exécution des travaux, vérification des attachements et réception d'ouvrages.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-num">03</span>
+                    <h3>Expertise, Diagnostic & Confortement</h3>
+                    <p>Auscultation d'ouvrages existants, diagnostic des pathologies structurelles, études de réhabilitation et solutions de renforcement parasismique.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-num">04</span>
+                    <h3>Métrés & Estimation</h3>
+                    <p>Élaboration des devis quantitatifs et estimatifs (DQE) et analyse des offres.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-num">05</span>
+                    <h3>Consulting Technique</h3>
+                    <p>Conseil aux maîtres d'ouvrage et entreprises pour l'optimisation structurelle, la faisabilité technique et la gestion des risques liés aux projets BTP.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="contact" class="section-wrapper">
+        <div class="contact-container">
+            <div class="info-card">
+                <div>
+                    <h3>Contactez-nous</h3>
+                    <p>Échangeons sur la faisabilité et les besoins techniques de votre projet.</p>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span>Cabinet</span>
+                            <p>Cabinet d'Engineering et Consulting Salim Betchine</p>
+                        </div>
+                        <div class="info-item">
+                            <span>Adresse</span>
+                            <p>Villa N°8, Ferme Ferroudja, local 01, ben Omar, Kouba - ALGER</p>
+                        </div>
+                        <div class="info-item">
+                            <span>Téléphone</span>
+                            <p>0560 44 70 10</p>
+                        </div>
+                        <div class="info-item">
+                            <span>E-mail</span>
+                            <p>cecsbetchine2018@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="quick-buttons">
+                    <a href="https://wa.me/213560447010" target="_blank" class="btn btn-wa">WhatsApp</a>
+                    <a href="https://maps.google.com/maps?cid=5613618516723488814" target="_blank" class="btn btn-map">Itinéraire Google Maps</a>
+                </div>
+            </div>
+
+            <div class="form-box">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="nom">Votre Nom / Entreprise</label>
+                        <input type="text" id="nom" required placeholder="Ex : SARL Promotion Immobilière">
+                    </div>
+                    <div class="form-group">
+                        <label for="prestation">Type de prestation souhaitée</label>
+                        <select id="prestation">
+                            <option value="Étude de structure (Béton / Charpente)">Étude de structure (Béton / Charpente)</option>
+                            <option value="Suivi et contrôle de chantier">Suivi et contrôle de chantier</option>
+                            <option value="Expertise / Diagnostic / Confortement">Expertise / Diagnostic / Confortement</option>
+                            <option value="Métrés / Estimation">Métrés / Estimation</option>
+                            <option value="Autre demande de consulting">Autre demande de consulting</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Détails de votre projet</label>
+                        <textarea id="message" rows="4" required placeholder="Décrivez brièvement votre projet, sa localisation et vos besoins..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-gold" style="width: 100%;">Envoyer la demande par e-mail</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-brand">Cabinet d'Engineering et Consulting Salim Betchine</div>
+        <p>Villa N°8, Ferme Ferroudja, local 01, ben Omar, Kouba - ALGER</p>
+        <p>Tél : 0560 44 70 10 | E-mail : cecsbetchine2018@gmail.com | © 2026 Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nom = document.getElementById('nom').value;
+            const prestation = document.getElementById('prestation').value;
+            const message = document.getElementById('message').value;
+            
+            const subject = encodeURIComponent(`Demande d'étude - ${prestation} (${nom})`);
+            const body = encodeURIComponent(`Nom / Entreprise : ${nom}
+Prestation : ${prestation}
+
+Détails du projet :
+${message}`);
+            
+            window.location.href = `mailto:cecsbetchine2018@gmail.com?subject=${subject}&body=${body}`;
+        });
+    </script>
+
+</body>
+</html>
